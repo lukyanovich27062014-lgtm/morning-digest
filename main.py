@@ -34,8 +34,11 @@ def main():
     load_env()
 
     if args.chat_id:
-        for chat, name in telegram.chat_ids().items():
+        chats = telegram.chat_ids()
+        for chat, name in chats.items():
             print(chat, name)
+        if not chats:
+            print("Новых сообщений нет. Напишите боту и повторите команду.")
         return
 
     started = time.monotonic()
